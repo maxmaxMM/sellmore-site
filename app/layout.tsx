@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [{ url: "/media/local-seo-16x9.jpg", width: 1280, height: 720, alt: "Sell More Studio Local SEO" }],
   },
-  twitter: { card: "summary_large_image", title: "Sell More Studio | " + TAGLINE, description, images: ["/media/local-seo-16x9.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/media/local-seo-16x9.jpg"] },
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
 
@@ -66,7 +66,7 @@ const org = {
         { "@type": "Country", name: "Australia" },
       ],
       knowsAbout: ["Local SEO", "Google Maps SEO", "Google Business Profile optimisation", "Geo-grid rank tracking", "Social media automation", "AI receptionist", "Missed call text back", "Online booking systems", "CRM automation", "GoHighLevel"],
-      contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+61421435858", email: EMAIL, areaServed: "AU", availableLanguage: ["English", "Chinese"] }],
+      contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+61421435858", email: EMAIL, areaServed: "AU", availableLanguage: ["English", "Mandarin Chinese"] }],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Sell More Studio services",

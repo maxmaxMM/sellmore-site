@@ -133,13 +133,13 @@ export default function LeadForm({ kind, defaultInterest = "local-seo" }: { kind
       </div>
       <label className="check">
         <input type="checkbox" name="marketing_consent" value="yes" />
-        <span>Send me occasional tips and offers from Sell More Studio. You can unsubscribe at any time. (Optional. We&apos;ll still reply to this request either way.)</span>
+        <span>Yes, send me occasional Local SEO tips and offers from Sell More Studio. I can unsubscribe at any time. (Optional: we&apos;ll reply to this request either way.)</span>
       </label>
       {state === "error" && <div className="form-error" role="alert">{error}</div>}
       <button className="btn btn-primary btn-lg" type="submit" disabled={state === "sending"}>
         {state === "sending" ? "Sending…" : kind === "audit" ? "Get My Free Local SEO Audit" : "Send enquiry"}
       </button>
-      <p className="tiny muted">We use your details only to prepare your {kind === "audit" ? "audit" : "reply"} and contact you about it. No spam, and we never share your information.</p>
+      <p className="tiny muted">We use your details to prepare your {kind === "audit" ? "audit" : "reply"} and contact you about it. We never sell your information. See our <a className="text-link" href="/privacy">Privacy Policy</a>.</p>
     </form>
   );
 }

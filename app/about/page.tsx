@@ -7,8 +7,10 @@ import { SITE_URL } from "../lib/brand";
 
 export const metadata: Metadata = {
   title: { absolute: "About Sell More Studio | Brisbane Local SEO Agency" },
-  description: "Sell More Studio is a Brisbane agency helping Australian local businesses get found on Google, stay active on social media and answer every enquiry with AI automation.",
+  description: "Sell More Studio is a Brisbane agency helping Australian local businesses get found on Google, post consistently and answer every enquiry with AI automation.",
   alternates: { canonical: "/about" },
+  openGraph: { title: "About Sell More Studio | Brisbane Local SEO Agency", description: "Sell More Studio is a Brisbane agency helping Australian local businesses get found on Google, post consistently and answer every enquiry with AI automation.", url: "/about", images: [{ url: "/media/local-seo-16x9.jpg", width: 1280, height: 720 }] },
+  twitter: { card: "summary_large_image", title: "About Sell More Studio | Brisbane Local SEO Agency", description: "Sell More Studio is a Brisbane agency helping Australian local businesses get found on Google, post consistently and answer every enquiry with AI automation." },
 };
 
 export default function AboutPage() {
@@ -38,7 +40,7 @@ export default function AboutPage() {
               <div className="card"><h3>Honest data</h3><p className="muted small">We show real ranking heatmaps and never promise a #1 position. Nobody can honestly guarantee one.</p></div>
               <div className="card"><h3>Clear prices</h3><p className="muted small">Local SEO is A$299/month. Other plans are quoted upfront, in Australian dollars.</p></div>
               <div className="card"><h3>Your data stays private</h3><p className="muted small">Client results we share are anonymised unless the client has agreed otherwise.</p></div>
-              <div className="card"><h3>English and Chinese</h3><p className="muted small">We work in English and Chinese with business owners across Brisbane and Australia.</p></div>
+              <div className="card"><h3>English and Mandarin</h3><p className="muted small">We work in English and Mandarin Chinese with business owners across Brisbane and Australia.</p></div>
             </div>
           </div>
           <div className="stack">

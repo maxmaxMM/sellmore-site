@@ -9,11 +9,12 @@ import JsonLd from "../components/site/JsonLd";
 import { SITE_URL, SOCIAL } from "../lib/brand";
 
 export const metadata: Metadata = {
-  title: { absolute: "Social Media Automation Australia | Sell More Studio" },
+  title: { absolute: "Social Media Automation & Management Brisbane | Sell More" },
   description:
-    "Social media automation for Australian local businesses: AI content, short-form video and scheduled posting to Facebook, Instagram, TikTok, YouTube and LinkedIn from one system. A$300–600/month.",
+    "Social media automation for Australian businesses: AI content, short videos and scheduled posts to Facebook, Instagram, TikTok, YouTube and LinkedIn. A$300–600/mo.",
   alternates: { canonical: "/social-media-automation" },
-  openGraph: { url: `${SITE_URL}/social-media-automation`, images: [{ url: "/media/grandmas-80th-9x16.jpg", width: 720, height: 1280 }] },
+  openGraph: { title: "Social Media Automation & Management Brisbane | Sell More", description: "Social media automation for Australian businesses: AI content, short videos and scheduled posts to Facebook, Instagram, TikTok, YouTube and LinkedIn. A$300–600/mo.", url: `${SITE_URL}/social-media-automation`, images: [{ url: "/media/grandmas-80th-9x16.jpg", width: 720, height: 1280 }] },
+  twitter: { card: "summary_large_image", title: "Social Media Automation & Management Brisbane | Sell More", description: "Social media automation for Australian businesses: AI content, short videos and scheduled posts to Facebook, Instagram, TikTok, YouTube and LinkedIn. A$300–600/mo." },
 };
 
 const faqs: QA[] = [
@@ -65,6 +66,13 @@ export default function SocialPage() {
             <VideoPlayer src="/media/grandmas-80th-9x16.mp4" poster="/media/grandmas-80th-9x16.jpg" title="Grandma's 80th: short drama with a twist" ratio="9x16" duration="1:01" priority />
             <p className="center small muted" style={{ marginTop: 12 }}>Example: a 61-second AI-generated story skit. The brand appears only at the end.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section-sm">
+        <div className="wrap wrap-narrow stack">
+          <h2 style={{ fontSize: "1.6rem" }}>What is social media automation?</h2>
+          <p><b>Social media automation means planning, creating and publishing your posts across several platforms from one system, on a schedule, instead of posting by hand on each app every day.</b> For a local business it also covers instant replies to common comments and messages, and collecting every enquiry in one inbox so none are missed.</p>
         </div>
       </section>
 

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: { absolute: "Contact Sell More Studio | Brisbane" },
   description: "Contact Sell More Studio in Brisbane about Local SEO, social media automation or an AI receptionist. WhatsApp, email, or book a free 15-minute call.",
   alternates: { canonical: "/contact" },
+  openGraph: { title: "Contact Sell More Studio | Brisbane", description: "Contact Sell More Studio in Brisbane about Local SEO, social media automation or an AI receptionist. WhatsApp, email, or book a free 15-minute call.", url: "/contact", images: [{ url: "/media/local-seo-16x9.jpg", width: 1280, height: 720 }] },
+  twitter: { card: "summary_large_image", title: "Contact Sell More Studio | Brisbane", description: "Contact Sell More Studio in Brisbane about Local SEO, social media automation or an AI receptionist. WhatsApp, email, or book a free 15-minute call." },
 };
 
 export default function ContactPage() {
@@ -22,6 +24,7 @@ export default function ContactPage() {
             <h1>Let&apos;s talk about getting you more customers</h1>
             <p className="lead">Send the form and we&apos;ll reply within one business day, or reach us directly.</p>
           </div>
+          <h2 style={{ fontSize: "1.3rem" }}>Other ways to reach us</h2>
           <div className="grid-2">
             <a className="card" href={whatsappLink()} rel="noopener" style={{ textDecoration: "none" }}><h3>WhatsApp</h3><p className="muted small">{WHATSAPP_DISPLAY}</p></a>
             <a className="card" href={BOOK_CALL_URL} rel="noopener" style={{ textDecoration: "none" }}><h3>Book a call</h3><p className="muted small">Free 15-minute call with Max</p></a>

@@ -9,11 +9,12 @@ import JsonLd from "../components/site/JsonLd";
 import { DEMO_DISPLAY, DEMO_TEL, RECEPTIONIST, SITE_URL } from "../lib/brand";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Receptionist Brisbane | 24/7 Answering from A$200/mo" },
+  title: { absolute: "AI Receptionist Australia | 24/7 AI Phone Answering, A$200/mo" },
   description:
-    "A 24/7 AI receptionist and AI phone answering service for Brisbane and Australian businesses: answers calls, books appointments, texts back missed calls and follows up. From A$200/month. Call our live demo.",
+    "AI receptionist for Australian businesses: 24/7 AI phone answering that books appointments, texts back missed calls and follows up. From A$200/month. Live demo.",
   alternates: { canonical: "/ai-receptionist-brisbane" },
-  openGraph: { url: `${SITE_URL}/ai-receptionist-brisbane`, images: [{ url: "/media/ai-receptionist-9x16.jpg", width: 720, height: 1280 }] },
+  openGraph: { title: "AI Receptionist Australia | 24/7 AI Phone Answering, A$200/mo", description: "AI receptionist for Australian businesses: 24/7 AI phone answering that books appointments, texts back missed calls and follows up. From A$200/month. Live demo.", url: `${SITE_URL}/ai-receptionist-brisbane`, images: [{ url: "/media/ai-receptionist-9x16.jpg", width: 720, height: 1280 }] },
+  twitter: { card: "summary_large_image", title: "AI Receptionist Australia | 24/7 AI Phone Answering, A$200/mo", description: "AI receptionist for Australian businesses: 24/7 AI phone answering that books appointments, texts back missed calls and follows up. From A$200/month. Live demo." },
 };
 
 const faqs: QA[] = [
@@ -49,7 +50,7 @@ export default function ReceptionistPage() {
             <div className="stack">
               <Breadcrumbs items={[{ name: "AI Receptionist", href: "/ai-receptionist-brisbane" }]} />
               <p className="eyebrow">AI Receptionist &amp; Business Automation</p>
-              <h1>An AI receptionist that answers every call, 24/7</h1>
+              <h1>AI receptionist for Australian businesses that answers every call, 24/7</h1>
               <p className="lead">{RECEPTIONIST.summary} For Brisbane and Australian local businesses.</p>
             </div>
             <div className="price-chip"><strong>From A$200</strong> per month · setup and usage quoted to your business</div>
@@ -77,6 +78,29 @@ export default function ReceptionistPage() {
       </section>
 
       <section className="section">
+        <div className="wrap stack-lg">
+          <div className="stack">
+            <p className="eyebrow">Compare your options</p>
+            <h2>AI receptionist vs voicemail vs a human answering service</h2>
+            <p className="lead">An AI receptionist is a voice assistant that answers your business phone, handles common questions and books appointments 24/7. Here&apos;s how it compares with the usual alternatives.</p>
+          </div>
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th></th><th>Voicemail</th><th>Human answering service</th><th>Sell More AI receptionist</th></tr></thead>
+              <tbody>
+                <tr><td><b>Answers after hours</b></td><td>No, records a message</td><td>Depends on plan and hours</td><td>Yes, 24/7</td></tr>
+                <tr><td><b>Answers questions about your services</b></td><td>No</td><td>Usually basic scripts</td><td>Yes, from the information you approve</td></tr>
+                <tr><td><b>Books into your calendar</b></td><td>No</td><td>Sometimes</td><td>Yes, or texts a booking link</td></tr>
+                <tr><td><b>Several calls at once</b></td><td>N/A</td><td>Limited by staff on shift</td><td>Yes</td></tr>
+                <tr><td><b>Languages</b></td><td>N/A</td><td>Varies</td><td>English and Mandarin</td></tr>
+                <tr><td><b>Price</b></td><td>Free</td><td>Varies by provider and call volume</td><td>From A$200/month</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-paper border-y">
         <div className="wrap split">
           <div className="stack">
             <p className="eyebrow">Real example, anonymised</p>

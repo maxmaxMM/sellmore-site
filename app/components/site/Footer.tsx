@@ -28,6 +28,7 @@ export default function Footer() {
               <li><Link href="/contact">Contact</Link></li>
               <li><a href={BOOK_CALL_URL} rel="noopener">Book a 15-minute call</a></li>
               <li><a href="/checkup.html?src=footer">Google Profile checkup</a></li>
+              <li><Link href="/privacy">Privacy Policy</Link></li>
             </ul>
           </div>
           <div>

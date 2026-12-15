@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description:
     "Send Sell More Studio a photo link and we will prepare a sample marketing image for your local service business.",
   alternates: { canonical: "/get-image" },
+  robots: { index: false, follow: true },
 };
 
 export default function GetImageLayout({

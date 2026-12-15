@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/ai-receptionist-brisbane", 0.8],
     ["/about", 0.5],
     ["/contact", 0.6],
+    ["/privacy", 0.2],
   ];
   return pages.map(([p, priority]) => ({ url: SITE_URL + (p === "/" ? "/" : p), lastModified: updated, changeFrequency: "monthly", priority }));
 }

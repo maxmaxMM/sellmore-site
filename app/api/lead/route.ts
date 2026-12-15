@@ -8,8 +8,9 @@ export const maxDuration = 30;
 // which already upserts the contact in Sell More's GHL, adds a Marketing Pipeline opportunity and emails Max.
 const N8N_INTAKE = "https://sellmorestudio.app.n8n.cloud/webhook/website-enquiry";
 
-// Best-effort abuse limits. Serverless instances don't share memory, so these are per instance;
-// GHL's contact de-duplication and the one-open-opportunity rule are the hard backstop.
+// Abuse limits. Per-IP and per-instance limits live in memory (serverless instances don't share it);
+// the cross-instance backstop is in GHL itself: a contact that submitted in the last 10 minutes is skipped,
+// within 24 h it gets no second task/email, and there is never more than one open opportunity.
 const hits = new Map<string, number[]>();
 function limited(key: string, max: number, windowMs: number) {
   const now = Date.now();
@@ -47,6 +48,7 @@ function allowedOrigin(req: Request) {
 export async function POST(req: Request) {
   if (!allowedOrigin(req)) return bad(403, "Forbidden");
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  if (limited("all", 60, 3600_000)) return bad(429, "We're receiving a lot of requests right now. Please try again shortly or message us on WhatsApp.");
   if (limited(`ip:${ip}`, 5, 3600_000)) return bad(429, "Too many requests. Please try again later or message us on WhatsApp.");
 
   let b: Record<string, unknown>;
@@ -68,7 +70,7 @@ export async function POST(req: Request) {
   if (!businessName || !suburb || !name) return bad(400, "Please fill in your business name, address or suburb, and your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad(400, "Please enter a valid email address.");
   if (!phone) return bad(400, "Please enter a valid phone number, e.g. 0412 345 678.");
-  if (limited(`email:${email}`, 3, 24 * 3600_000)) return ok({ note: "already received" });
+  if (limited(`email:${email}`, 3, 24 * 3600_000)) return ok();
 
   const [firstName, ...rest] = name.split(/\s+/);
   const attribution: Record<string, string> = {};
@@ -95,12 +97,17 @@ export async function POST(req: Request) {
   };
 
   const cfg = ghlConfig();
-  try {
-    if (cfg) {
+  if (cfg) {
+    try {
       const r = await writeLead(cfg, lead);
-      console.log("lead_ok", JSON.stringify({ kind, contactId: r.contactId, steps: r.steps }));
+      console.log("lead_ok", JSON.stringify({ kind, contactId: r.contactId, status: r.status, steps: r.steps, failures: r.failures }));
       return ok();
+    } catch (e) {
+      // The contact itself could not be written to GHL: hand the lead to the n8n intake so it is never lost.
+      console.error("lead_ghl_failed_falling_back", String(e), JSON.stringify({ kind, businessName, email }));
     }
+  }
+  try {
     // Fallback: existing n8n intake (same field names as the old /get-started form).
     const form = new URLSearchParams({
       business_name: businessName,

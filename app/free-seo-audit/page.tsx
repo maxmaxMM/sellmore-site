@@ -9,9 +9,10 @@ import { SITE_URL, whatsappLink } from "../lib/brand";
 export const metadata: Metadata = {
   title: { absolute: "Free Local SEO Audit & Google Maps Ranking Check" },
   description:
-    "Get a free Local SEO audit: your Google Business Profile, a Google Maps ranking check around your location and your top local competitors, with the first things to fix. Emailed to you.",
+    "Free SEO audit for local businesses: Google Business Profile review, Google Maps ranking check around your location and top competitors. Emailed to you.",
   alternates: { canonical: "/free-seo-audit" },
-  openGraph: { url: `${SITE_URL}/free-seo-audit`, images: [{ url: "/media/heatmap-sample-anon.jpg", width: 900, height: 900 }] },
+  openGraph: { title: "Free Local SEO Audit & Google Maps Ranking Check", description: "Free SEO audit for local businesses: Google Business Profile review, Google Maps ranking check around your location and top competitors. Emailed to you.", url: `${SITE_URL}/free-seo-audit`, images: [{ url: "/media/heatmap-sample-anon.jpg", width: 900, height: 900 }] },
+  twitter: { card: "summary_large_image", title: "Free Local SEO Audit & Google Maps Ranking Check", description: "Free SEO audit for local businesses: Google Business Profile review, Google Maps ranking check around your location and top competitors. Emailed to you." },
 };
 
 const faqs: QA[] = [
@@ -32,7 +33,7 @@ export default function FreeAuditPage() {
               <Breadcrumbs items={[{ name: "Free SEO Audit", href: "/free-seo-audit" }]} />
               <p className="eyebrow">Free · No obligation · Emailed to you</p>
               <h1>Get Your Free Local SEO Audit</h1>
-              <p className="lead">Find out how visible your business is on Google Maps, what your Google Business Profile is missing, and which competitors are getting the customers searching near you.</p>
+              <p className="lead">This free SEO audit is built for local businesses. Find out how visible your business is on Google Maps, what your Google Business Profile is missing, and which competitors are getting the customers searching near you.</p>
             </div>
             <ul className="hero-points">
               <li><span className="tick">✓</span>Google Business Profile check: categories, services, photos, reviews, posts</li>

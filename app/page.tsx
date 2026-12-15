@@ -8,15 +8,17 @@ import JsonLd from "./components/site/JsonLd";
 import { BOOK_CALL_URL, DEMO_DISPLAY, DEMO_TEL, LOCAL_SEO, RECEPTIONIST, SITE_URL, SOCIAL, whatsappLink } from "./lib/brand";
 
 export const metadata: Metadata = {
-  title: { absolute: "Local SEO & AI Automation Agency Brisbane | Sell More Studio" },
+  title: { absolute: "Local SEO Brisbane & AI Automation Agency | Sell More Studio" },
   description:
-    "Get found on Google Maps and turn local searches into customers. Local SEO from A$299/month, social media automation and a 24/7 AI receptionist for Australian businesses. Free Local SEO audit.",
+    "SEO Brisbane done locally: Google Maps SEO from A$299/month, social media automation and a 24/7 AI receptionist for Australian businesses. Free SEO audit.",
   alternates: { canonical: "/" },
+  openGraph: { title: "Local SEO Brisbane & AI Automation Agency | Sell More Studio", description: "SEO Brisbane done locally: Google Maps SEO from A$299/month, social media automation and a 24/7 AI receptionist for Australian businesses. Free SEO audit.", url: "/", images: [{ url: "/media/local-seo-16x9.jpg", width: 1280, height: 720 }] },
+  twitter: { card: "summary_large_image", title: "Local SEO Brisbane & AI Automation Agency | Sell More Studio", description: "SEO Brisbane done locally: Google Maps SEO from A$299/month, social media automation and a 24/7 AI receptionist for Australian businesses. Free SEO audit." },
 };
 
 const faqs: QA[] = [
   { q: "What does Sell More Studio do?", a: ["Sell More Studio is a Brisbane-based Local SEO and AI business automation agency for Australian businesses. We help local businesses get found on Google and Google Maps (Local SEO, A$299/month), post consistently across Facebook, Instagram, TikTok, YouTube and LinkedIn (Social Media Automation, A$300–600/month), and answer every call and enquiry with an AI receptionist and booking automation (from A$200/month)."] },
-  { q: "How much does Local SEO cost?", a: ["Our Local SEO Automation service is A$299 per month. It covers Google Business Profile optimisation, Google Maps SEO, geo-grid heatmap ranking reports, competitor analysis, citations, review management, Google posts, AI photo and video content, and monthly performance monitoring."] },
+  { q: "How much does Local SEO cost?", a: ["Our Local SEO Automation service is A$299 per month. It covers Google Business Profile optimisation, Google Maps SEO, geo-grid heatmap ranking reports, competitor analysis, citations, review management with automated AI review responses, Google posts, AI photo and video content, and monthly performance monitoring."] },
   { q: "Can you guarantee a #1 ranking on Google Maps?", a: ["No. Google decides rankings, and nobody can honestly guarantee a position. What we do is the work that Google's own guidance says matters for local results (relevance, distance and prominence): a complete and active Business Profile, consistent business details across the web, steady reviews and regular updates. We then measure your rankings with heatmap reports so you can see what changes."] },
   { q: "How long does Local SEO take to work?", a: ["It depends on your category, your competitors and where your profile starts. Profile fixes can be live within days; ranking changes usually build over several months of consistent work. Your heatmap reports show the trend so you're never guessing."] },
   { q: "What is a free Local SEO audit?", a: ["You tell us your business, address and the service you want to be found for. We check your Google Business Profile, where you appear on Google Maps around your location, and how you compare with the businesses ranking above you, then email you the findings with the first things to fix. It's free and there's no obligation."] },
@@ -79,6 +81,7 @@ export default function Home() {
 
       {/* PRODUCTS */}
       <section className="section bg-paper border-y" id="services">
+        <span id="pricing" /><span id="industries" /><span id="scenarios" />
         <div className="wrap stack-lg">
           <div className="center stack">
             <p className="eyebrow">Three services, clear prices</p>
@@ -95,7 +98,7 @@ export default function Home() {
                 <li>Google Maps SEO &amp; Business Profile optimisation</li>
                 <li>Geo-grid heatmap ranking reports</li>
                 <li>Competitor analysis &amp; citation management</li>
-                <li>Review management &amp; AI review responses</li>
+                <li>Automated AI Google review responses</li>
                 <li>Automated Google posts, AI photos &amp; videos</li>
                 <li>Monthly performance monitoring</li>
               </ul>
