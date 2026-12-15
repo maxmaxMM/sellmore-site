@@ -85,6 +85,7 @@ export type LeadInput = {
   marketingConsent: boolean;
   attribution: Record<string, string>;
   page: string;
+  suspicious?: boolean;
 };
 
 export const INTEREST_LABEL: Record<string, string> = {
@@ -171,6 +172,7 @@ export async function writeLead(cfg: GhlConfig, lead: LeadInput): Promise<LeadRe
   const hadConsent = !!existing?.tags?.includes("marketing-consent");
   const tags = ["website-lead", `interest-${interest}`];
   if (lead.kind === "audit") tags.push("local-seo-audit-lead");
+  if (lead.suspicious) tags.push("check-possible-bot");
   if (lead.marketingConsent || hadConsent) tags.push("marketing-consent");
   else tags.push("no-marketing-consent");
   if (lead.attribution.utm_source) tags.push(`src-${lead.attribution.utm_source.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30)}`);

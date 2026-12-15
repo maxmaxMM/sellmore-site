@@ -58,8 +58,13 @@ export async function POST(req: Request) {
     return bad(400, "Invalid request");
   }
 
-  // Bots: a filled honeypot or a form completed in under 3 seconds gets a silent "ok" and is dropped.
-  if (str(b.company_site) || Number(b.elapsed_ms || 0) < 3000) return ok();
+  // Bots: only a filled honeypot (a hidden field people never see) is dropped, with a log line.
+  // A very fast form (browser autofill can take under 2 s) is still saved, but tagged for a human check.
+  if (str(b.company_site)) {
+    console.warn("lead_dropped_honeypot", JSON.stringify({ ip, business: str(b.business_name, 80) }));
+    return ok();
+  }
+  const suspiciousSpeed = Number(b.elapsed_ms || 0) < 1500;
 
   const kind = b.kind === "audit" ? "audit" : "contact";
   const name = str(b.contact_name, 100);
@@ -94,6 +99,7 @@ export async function POST(req: Request) {
     marketingConsent: b.marketing_consent === "yes",
     attribution,
     page: str(b.page, 100) || "/",
+    suspicious: suspiciousSpeed,
   };
 
   const cfg = ghlConfig();
