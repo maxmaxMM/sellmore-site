@@ -5,6 +5,7 @@ import FeatureGrid from "../components/site/FeatureGrid";
 import VideoPlayer from "../components/site/VideoPlayer";
 import Faq, { type QA } from "../components/site/Faq";
 import CtaBand from "../components/site/CtaBand";
+import BrandIcon from "../components/site/BrandIcon";
 import JsonLd from "../components/site/JsonLd";
 import { SITE_URL, SOCIAL } from "../lib/brand";
 
@@ -53,7 +54,7 @@ export default function SocialPage() {
             </div>
             <div className="platforms">
               {SOCIAL.platforms.map((p) => (
-                <span className="platform" key={p.name}><i style={{ background: p.color }}>{p.short}</i>{p.name}</span>
+                <span className="platform" key={p.name}><BrandIcon name={p.name} />{p.name}</span>
               ))}
             </div>
             <div className="price-chip"><strong>A$300–600</strong> per month · quoted to your needs</div>

@@ -8,7 +8,7 @@ import WhatsAppFloat from "./components/site/WhatsAppFloat";
 import JsonLd from "./components/site/JsonLd";
 import Analytics from "./components/site/Analytics";
 import AttributionCapture from "./components/AttributionCapture";
-import { EMAIL, POSITIONING, SITE_URL, TAGLINE } from "./lib/brand";
+import { EMAIL, POSITIONING, SITE_URL, SOCIAL_PROFILES, TAGLINE } from "./lib/brand";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["500", "600", "700"] });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -56,6 +56,7 @@ const org = {
       logo: `${SITE_URL}/media/logo-light-bg.png`,
       image: `${SITE_URL}/media/local-seo-16x9.jpg`,
       email: EMAIL,
+      sameAs: SOCIAL_PROFILES.map((p) => p.url),
       telephone: "+61421435858",
       priceRange: "A$200–A$600 per month",
       currenciesAccepted: "AUD",

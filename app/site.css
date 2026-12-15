@@ -77,7 +77,7 @@ p { margin: 0; }
 
 /* Header */
 .hdr { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
-.hdr-in { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px; }
+.hdr-in { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 20px; }
 .hdr-logo { display: inline-flex; align-items: center; }
 .hdr-nav { display: flex; align-items: center; gap: 4px; }
 .hdr-nav a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: #2a3550; padding: 8px 12px; border-radius: 8px; }
@@ -167,7 +167,7 @@ p { margin: 0; }
 
 /* Platforms */
 .platforms { display: flex; flex-wrap: wrap; gap: 12px; }
-.platform { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); background: var(--white); border-radius: 999px; font-weight: 600; font-size: 0.95rem; }
+.platform { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px; border: 1px solid var(--line); background: var(--white); border-radius: 999px; font-weight: 600; font-size: 0.95rem; }
 .platform i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 0.8rem; font-weight: 700; }
 
 /* Steps */

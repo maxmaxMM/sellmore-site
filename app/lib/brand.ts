@@ -15,6 +15,13 @@ export const DEMO_DISPLAY = "0485 023 626";
 export const EMAIL = "sellmorestudiosupport@gmail.com";
 export const BOOK_CALL_URL = "https://link.sellmorestudio.com/widget/bookings/sell-more-studio-demo-call";
 
+export const SOCIAL_PROFILES = [
+  { name: "Facebook", url: "https://www.facebook.com/SellMoreStudio/" },
+  { name: "Instagram", url: "https://www.instagram.com/sellmorestudio/" },
+  { name: "TikTok", url: "https://www.tiktok.com/@sellmore.studio" },
+  { name: "YouTube", url: "https://www.youtube.com/@sellmorestudio" },
+] as const;
+
 export const NAV = [
   { href: "/local-seo", label: "Local SEO" },
   { href: "/social-media-automation", label: "Social Media Automation" },
@@ -60,11 +67,11 @@ export const SOCIAL = {
   summary:
     "We plan, create and schedule your content across Facebook, Instagram, TikTok, YouTube and LinkedIn from one system, and route enquiries back to you, so you don't have to post platform by platform every day.",
   platforms: [
-    { name: "Facebook", short: "f", color: "#1877F2" },
-    { name: "Instagram", short: "IG", color: "#C13584" },
-    { name: "TikTok", short: "TT", color: "#111111" },
-    { name: "YouTube", short: "▶", color: "#FF0000" },
-    { name: "LinkedIn", short: "in", color: "#0A66C2" },
+    { name: "Facebook" },
+    { name: "Instagram" },
+    { name: "TikTok" },
+    { name: "YouTube" },
+    { name: "LinkedIn" },
   ],
   features: [
     { title: "Social Media Account Setup & Integration", body: "We connect your business accounts to one publishing system and check each profile is set up to bring enquiries in." },

@@ -4,6 +4,7 @@ import VideoPlayer from "./components/site/VideoPlayer";
 import HeatmapShowcase from "./components/site/HeatmapShowcase";
 import Faq, { type QA } from "./components/site/Faq";
 import LeadForm from "./components/site/LeadForm";
+import BrandIcon from "./components/site/BrandIcon";
 import JsonLd from "./components/site/JsonLd";
 import { BOOK_CALL_URL, DEMO_DISPLAY, DEMO_TEL, LOCAL_SEO, RECEPTIONIST, SITE_URL, SOCIAL, whatsappLink } from "./lib/brand";
 
@@ -172,7 +173,7 @@ export default function Home() {
             </div>
             <div className="platforms">
               {SOCIAL.platforms.map((p) => (
-                <span className="platform" key={p.name}><i style={{ background: p.color }}>{p.short}</i>{p.name}</span>
+                <span className="platform" key={p.name}><BrandIcon name={p.name} />{p.name}</span>
               ))}
             </div>
             <div className="btn-row"><Link className="btn btn-primary" href="/social-media-automation">See how it works</Link></div>

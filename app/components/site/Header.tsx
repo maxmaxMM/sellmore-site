@@ -7,7 +7,7 @@ export default function Header() {
     <header className="hdr">
       <div className="wrap hdr-in">
         <Link href="/" className="hdr-logo" aria-label="Sell More Studio home">
-          <Image src="/media/logo-light-bg.png" alt="Sell More Studio" width={120} height={92} priority style={{ height: 46, width: "auto" }} />
+          <Image src="/media/logo-light-bg.png" alt="Sell More Studio" width={120} height={92} priority style={{ height: 62, width: "auto" }} />
         </Link>
         <nav className="hdr-nav" aria-label="Main">
           {NAV.filter((n) => n.href !== "/free-seo-audit").map((n) => (
