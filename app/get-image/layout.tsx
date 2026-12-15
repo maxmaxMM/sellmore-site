@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   description:
     "Send Sell More Studio a photo link and we will prepare a sample marketing image for your local service business.",
   alternates: { canonical: "/get-image" },
+  robots: { index: false, follow: true },
 };
 
 export default function GetImageLayout({
@@ -12,5 +13,5 @@ export default function GetImageLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <div className="legacy-dark app-bg" style={{ minHeight: "60vh" }}>{children}</div>;
 }

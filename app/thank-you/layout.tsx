@@ -11,5 +11,5 @@ export default function ThankYouLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <div className="legacy-dark app-bg" style={{ minHeight: "60vh" }}>{children}</div>;
 }
