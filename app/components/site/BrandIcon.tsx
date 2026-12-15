@@ -13,7 +13,6 @@ export default function BrandIcon({ name, size = 22 }: { name: string; size?: nu
   if (!i) return null;
   return (
     <svg role="img" aria-label={name} width={size} height={size} viewBox="0 0 24 24" fill={i.color} style={{ flex: "none" }}>
-      <title>{name}</title>
       <path d={i.path} />
     </svg>
   );
