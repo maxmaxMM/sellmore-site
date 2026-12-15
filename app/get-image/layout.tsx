@@ -12,5 +12,5 @@ export default function GetImageLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <div className="legacy-dark app-bg" style={{ minHeight: "60vh" }}>{children}</div>;
 }

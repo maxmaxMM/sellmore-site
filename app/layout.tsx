@@ -1,232 +1,99 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import Nav from "./components/Nav";
-import Footer from "./components/Footer";
+import "./site.css";
+import Header from "./components/site/Header";
+import Footer from "./components/site/Footer";
+import WhatsAppFloat from "./components/site/WhatsAppFloat";
+import JsonLd from "./components/site/JsonLd";
+import Analytics from "./components/site/Analytics";
 import AttributionCapture from "./components/AttributionCapture";
+import { EMAIL, POSITIONING, SITE_URL, TAGLINE } from "./lib/brand";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["500", "600", "700"] });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const description =
-  "Sell More Studio helps Brisbane and Australian massage clinics, nail salons, beauty salons and barbershops get more bookings, miss fewer calls, follow up with customers, collect Google reviews and post consistently. Prices in AUD.";
+  "Sell More Studio is a Brisbane Local SEO and AI business automation agency for Australian businesses. Local SEO from A$299/month, social media automation from A$300/month and an AI receptionist from A$200/month. Get a free Local SEO audit.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sellmorestudio.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Sell More Studio | Bookings, missed calls and reviews for local businesses",
-    template: "%s · Sell More Studio",
+    default: "Local SEO & AI Automation Agency Brisbane | Sell More Studio",
+    template: "%s | Sell More Studio",
   },
   description,
   applicationName: "Sell More Studio",
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
-  icons: {
-    icon: "/favicon.png?v=10",
-    shortcut: "/favicon.png?v=10",
-    apple: "/favicon.png?v=10",
-  },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  icons: { icon: "/favicon.png?v=10", shortcut: "/favicon.png?v=10", apple: "/favicon.png?v=10" },
   openGraph: {
-    title:
-      "Sell More Studio | Bookings, missed calls and reviews for local businesses",
+    title: "Sell More Studio | " + TAGLINE,
     description,
-    url: "https://www.sellmorestudio.com",
+    url: SITE_URL,
     siteName: "Sell More Studio",
     locale: "en_AU",
     type: "website",
-    images: [{ url: "/sellmore-logo.png", alt: "Sell More Studio" }],
+    images: [{ url: "/media/local-seo-16x9.jpg", width: 1280, height: 720, alt: "Sell More Studio Local SEO" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sell More Studio",
-    description,
-  },
+  twitter: { card: "summary_large_image", title: "Sell More Studio | " + TAGLINE, description, images: ["/media/local-seo-16x9.jpg"] },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
 
-const jsonLd = {
+export const viewport: Viewport = { themeColor: "#0057FD", width: "device-width", initialScale: 1 };
+
+const org = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Sell More Studio",
-  url: "https://www.sellmorestudio.com",
-  image: "https://www.sellmorestudio.com/sellmore-logo.png",
-  email: "sellmorestudiosupport@gmail.com",
-  telephone: "+61421435858",
-  description,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Brisbane",
-    addressRegion: "QLD",
-    addressCountry: "AU",
-  },
-  areaServed: [
-    { "@type": "City", name: "Brisbane" },
-    { "@type": "AdministrativeArea", name: "Queensland" },
-    { "@type": "Country", name: "Australia" },
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": `${SITE_URL}/#org`,
+      name: "Sell More Studio",
+      alternateName: "Sell More Studio Brisbane",
+      slogan: TAGLINE,
+      description: `${POSITIONING}. Local SEO and Google Maps SEO, social media automation, and AI receptionist and booking automation for local businesses in Brisbane, Queensland and across Australia.`,
+      url: SITE_URL,
+      logo: `${SITE_URL}/media/logo-light-bg.png`,
+      image: `${SITE_URL}/media/local-seo-16x9.jpg`,
+      email: EMAIL,
+      telephone: "+61421435858",
+      priceRange: "A$200–A$600 per month",
+      currenciesAccepted: "AUD",
+      address: { "@type": "PostalAddress", addressLocality: "Brisbane", addressRegion: "QLD", addressCountry: "AU" },
+      areaServed: [
+        { "@type": "City", name: "Brisbane" },
+        { "@type": "State", name: "Queensland" },
+        { "@type": "Country", name: "Australia" },
+      ],
+      knowsAbout: ["Local SEO", "Google Maps SEO", "Google Business Profile optimisation", "Geo-grid rank tracking", "Social media automation", "AI receptionist", "Missed call text back", "Online booking systems", "CRM automation", "GoHighLevel"],
+      contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+61421435858", email: EMAIL, areaServed: "AU", availableLanguage: ["English", "Chinese"] }],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Sell More Studio services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Local SEO Automation", url: `${SITE_URL}/local-seo` }, priceSpecification: { "@type": "UnitPriceSpecification", price: "299", priceCurrency: "AUD", unitText: "MONTH" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Media Automation", url: `${SITE_URL}/social-media-automation` }, priceSpecification: { "@type": "UnitPriceSpecification", minPrice: "300", maxPrice: "600", priceCurrency: "AUD", unitText: "MONTH" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Receptionist & Business Automation", url: `${SITE_URL}/ai-receptionist-brisbane` }, priceSpecification: { "@type": "UnitPriceSpecification", minPrice: "200", priceCurrency: "AUD", unitText: "MONTH" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Free Local SEO Audit", url: `${SITE_URL}/free-seo-audit` }, price: "0", priceCurrency: "AUD" },
+        ],
+      },
+    },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Sell More Studio", inLanguage: "en-AU", publisher: { "@id": `${SITE_URL}/#org` } },
   ],
-  currenciesAccepted: "AUD",
-  knowsLanguage: "en-AU",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Sell More Studio services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "Online Booking System — setup",
-        price: "499",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        name: "Online Booking System — monthly",
-        price: "99",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "99",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "AI Receptionist (24/7 Phone Answering)",
-        description: "Custom Quote · Live Demo Available",
-      },
-      {
-        "@type": "Offer",
-        name: "AI Chat Widget — setup",
-        price: "99",
-        priceCurrency: "AUD",
-        description:
-          "Also covers AI Text Reply, or ask for a Custom Bundle Quote.",
-      },
-      {
-        "@type": "Offer",
-        name: "AI Chat Widget — monthly",
-        price: "49",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "49",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Google Profile Setup",
-        price: "299",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        name: "Google Profile Maintenance",
-        price: "99",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "99",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Google Review Automation — setup",
-        price: "119",
-        priceCurrency: "AUD",
-      },
-      {
-        "@type": "Offer",
-        name: "Google Review Automation — monthly",
-        price: "69",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "69",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Customer Follow-Up & Reactivation",
-        description: "Custom quote / tailored automation",
-      },
-      {
-        "@type": "Offer",
-        name: "Social Media — 12 posts/videos per month",
-        price: "499",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "499",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Social Media — 20 posts/videos per month",
-        price: "699",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "699",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Social Media — 30 posts/videos per month",
-        price: "999",
-        priceCurrency: "AUD",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "999",
-          priceCurrency: "AUD",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Business Websites / Landing Pages",
-        description: "Custom quote / free sample preview",
-      },
-    ],
-  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-AU"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#05070d] text-[#f3f5ff]">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+    <html lang="en-AU" className={`${display.variable} ${body.variable}`}>
+      <body className="site">
+        <JsonLd data={org} />
         <AttributionCapture />
-        <div className="app-bg noise relative flex min-h-screen flex-col">
-          <Nav />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
+        <a href="#main" className="hp">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppFloat />
+        <Analytics />
       </body>
     </html>
   );
