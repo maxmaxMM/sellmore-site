@@ -92,6 +92,7 @@ export const INTEREST_LABEL: Record<string, string> = {
   "local-seo": "Local SEO Automation",
   "social-media": "Social Media Automation",
   "ai-receptionist": "AI Receptionist & Business Automation",
+  website: "Website & Smart Booking System",
   "not-sure": "Not sure yet",
 };
 

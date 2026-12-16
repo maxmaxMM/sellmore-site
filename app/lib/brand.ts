@@ -24,8 +24,9 @@ export const SOCIAL_PROFILES = [
 
 export const NAV = [
   { href: "/local-seo", label: "Local SEO" },
-  { href: "/social-media-automation", label: "Social Media Automation" },
+  { href: "/social-media-automation", label: "Social Media" },
   { href: "/ai-receptionist-brisbane", label: "AI Receptionist" },
+  { href: "/website-booking-system", label: "Websites" },
   { href: "/free-seo-audit", label: "Free SEO Audit" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
@@ -109,4 +110,26 @@ export const RECEPTIONIST = {
   industries: ["Massage clinics", "Beauty salons", "Nail salons", "Clinics & allied health", "Trades", "Mobile & home services", "Other local businesses"],
 };
 
-export const PRODUCTS = [LOCAL_SEO, SOCIAL, RECEPTIONIST] as const;
+export const WEBSITE = {
+  name: "Website & Smart Booking System",
+  price: "From A$499",
+  cadence: "one-time setup",
+  href: "/website-booking-system",
+  tagline: "More Than a Website. A Complete Business System.",
+  priceNote: "One-time setup from A$499. Ongoing monthly fees depend on the services, integrations and automation features you choose.",
+  summary:
+    "A professional, mobile-friendly website with an online booking system built in, set up for Google and AI search from day one, and ready to grow into AI call answering, chat, CRM, reminders and follow-ups when you need them.",
+  features: [
+    { title: "Professional Website Design", body: "A clean, modern website built around your services, prices, photos and brand, written so customers understand what you do and how to book." },
+    { title: "Mobile-Friendly & Fast", body: "Designed for phones first, because that's where most local customers find and book you. Fast loading on mobile data." },
+    { title: "Basic SEO & AEO Setup", body: "Page titles, descriptions, headings, structured data, sitemap and Google Search Console set up, with clear answers that Google and AI search tools can quote." },
+    { title: "Online Booking System", body: "Customers choose a service and time and book on their phone, 24/7, with confirmations sent automatically." },
+    { title: "Booking Links Everywhere", body: "The same booking link on your website, Google Business Profile, Facebook and Instagram, so every visit can become a booking." },
+    { title: "Enquiry Forms Into Your CRM", body: "Contact and enquiry forms send every lead into one CRM, so nothing sits in an inbox and gets forgotten." },
+    { title: "Expand With AI Phone Answering", body: "Add a 24/7 AI receptionist that answers calls, answers questions and books appointments." },
+    { title: "Expand With an AI Chatbot", body: "Add a website chat that answers common questions and captures leads around the clock." },
+    { title: "Expand With Reminders & Follow-Ups", body: "Add appointment reminders, thank-you messages, review requests, rebooking prompts and other business automation." },
+  ] satisfies Feature[],
+};
+
+export const PRODUCTS = [LOCAL_SEO, SOCIAL, RECEPTIONIST, WEBSITE] as const;

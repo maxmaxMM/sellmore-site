@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/free-seo-audit", 0.9],
     ["/social-media-automation", 0.8],
     ["/ai-receptionist-brisbane", 0.8],
+    ["/website-booking-system", 0.8],
     ["/about", 0.5],
     ["/contact", 0.6],
     ["/privacy", 0.2],

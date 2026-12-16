@@ -38,7 +38,7 @@ export default function AboutPage() {
             <h2>How we work</h2>
             <div className="grid-2">
               <div className="card"><h3>Honest data</h3><p className="muted small">We show real ranking heatmaps and never promise a #1 position. Nobody can honestly guarantee one.</p></div>
-              <div className="card"><h3>Clear prices</h3><p className="muted small">Local SEO is A$299/month. Other plans are quoted upfront, in Australian dollars.</p></div>
+              <div className="card"><h3>Clear prices</h3><p className="muted small">Local SEO is A$299/month and websites start from a one-time A$499 setup. Other plans are quoted upfront, in Australian dollars.</p></div>
               <div className="card"><h3>Your data stays private</h3><p className="muted small">Client results we share are anonymised unless the client has agreed otherwise.</p></div>
               <div className="card"><h3>English and Mandarin</h3><p className="muted small">We work in English and Mandarin Chinese with business owners across Brisbane and Australia.</p></div>
             </div>
@@ -49,6 +49,7 @@ export default function AboutPage() {
               <li><Link className="text-link" href="/local-seo">Local SEO Automation</Link>: Google Maps SEO and Google Business Profile management, A$299/month.</li>
               <li><Link className="text-link" href="/social-media-automation">Social Media Automation</Link>: content and publishing across five platforms, A$300–600/month.</li>
               <li><Link className="text-link" href="/ai-receptionist-brisbane">AI Receptionist &amp; Business Automation</Link>: 24/7 call answering, booking and follow-ups, from A$200/month.</li>
+              <li><Link className="text-link" href="/website-booking-system">Website &amp; Smart Booking System</Link>: a professional website with online booking built in, one-time setup from A$499.</li>
             </ul>
           </div>
         </div>

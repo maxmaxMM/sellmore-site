@@ -14,6 +14,10 @@ Details: https://www.sellmorestudio.com/social-media-automation
 24/7 AI phone receptionist (English and Mandarin), missed call text back, enquiry handling, online booking, scheduling, reminders, follow-ups, rebooking and reactivation, CRM and workflow automation, website chat. Setup, usage and advanced integrations quoted separately. Live demo: 0485 023 626.
 Details: https://www.sellmorestudio.com/ai-receptionist-brisbane
 
+## Website & Smart Booking System: from A$499 one-time setup
+More than a website, a complete business system: professional mobile-friendly website, basic SEO/AEO setup, online booking system and CRM-connected enquiry forms. Expandable with AI phone answering, AI chatbot, CRM, appointment reminders, customer follow-ups and other automation. One-time setup from A$499. Ongoing monthly fees depend on the services, integrations and automation features you choose.
+Details: https://www.sellmorestudio.com/website-booking-system
+
 ## Free Local SEO Audit: A$0
 Google Business Profile review, Google Maps ranking check around the business, competitor comparison and first fixes, emailed within about one business day.
 Request: https://www.sellmorestudio.com/free-seo-audit

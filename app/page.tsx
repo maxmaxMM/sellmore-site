@@ -6,7 +6,7 @@ import Faq, { type QA } from "./components/site/Faq";
 import LeadForm from "./components/site/LeadForm";
 import BrandIcon from "./components/site/BrandIcon";
 import JsonLd from "./components/site/JsonLd";
-import { BOOK_CALL_URL, DEMO_DISPLAY, DEMO_TEL, LOCAL_SEO, RECEPTIONIST, SITE_URL, SOCIAL, whatsappLink } from "./lib/brand";
+import { BOOK_CALL_URL, DEMO_DISPLAY, DEMO_TEL, LOCAL_SEO, RECEPTIONIST, SITE_URL, SOCIAL, WEBSITE, whatsappLink } from "./lib/brand";
 
 export const metadata: Metadata = {
   title: { absolute: "Local SEO Brisbane & AI Automation Agency | Sell More Studio" },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const faqs: QA[] = [
-  { q: "What does Sell More Studio do?", a: ["Sell More Studio is a Brisbane-based Local SEO and AI business automation agency for Australian businesses. We help local businesses get found on Google and Google Maps (Local SEO, A$299/month), post consistently across Facebook, Instagram, TikTok, YouTube and LinkedIn (Social Media Automation, A$300–600/month), and answer every call and enquiry with an AI receptionist and booking automation (from A$200/month)."] },
+  { q: "What does Sell More Studio do?", a: ["Sell More Studio is a Brisbane-based Local SEO and AI business automation agency for Australian businesses. We help local businesses get found on Google and Google Maps (Local SEO, A$299/month), post consistently across Facebook, Instagram, TikTok, YouTube and LinkedIn (Social Media Automation, A$300–600/month), and answer every call and enquiry with an AI receptionist and booking automation (from A$200/month). We also build websites with a smart booking system (one-time setup from A$499)."] },
   { q: "How much does Local SEO cost?", a: ["Our Local SEO Automation service is A$299 per month. It covers Google Business Profile optimisation, Google Maps SEO, geo-grid heatmap ranking reports, competitor analysis, citations, review management with automated AI review responses, Google posts, AI photo and video content, and monthly performance monitoring."] },
   { q: "Can you guarantee a #1 ranking on Google Maps?", a: ["No. Google decides rankings, and nobody can honestly guarantee a position. What we do is the work that Google's own guidance says matters for local results (relevance, distance and prominence): a complete and active Business Profile, consistent business details across the web, steady reviews and regular updates. We then measure your rankings with heatmap reports so you can see what changes."] },
   { q: "How long does Local SEO take to work?", a: ["It depends on your category, your competitors and where your profile starts. Profile fixes can be live within days; ranking changes usually build over several months of consistent work. Your heatmap reports show the trend so you're never guessing."] },
@@ -85,11 +85,11 @@ export default function Home() {
         <span id="pricing" /><span id="industries" /><span id="scenarios" />
         <div className="wrap stack-lg">
           <div className="center stack">
-            <p className="eyebrow">Three services, clear prices</p>
+            <p className="eyebrow">Four services, clear prices</p>
             <h2>Everything a local business needs to win more customers online</h2>
             <p className="lead">Start with Local SEO, add social media or an AI receptionist when you&apos;re ready. All prices in AUD.</p>
           </div>
-          <div className="grid-3">
+          <div className="grid-products">
             <article className="card card-feature product">
               <span className="badge badge-solid" style={{ alignSelf: "flex-start" }}>Most popular · Start here</span>
               <h3>{LOCAL_SEO.name}</h3>
@@ -135,8 +135,24 @@ export default function Home() {
               </ul>
               <Link className="btn btn-ghost" href="/ai-receptionist-brisbane">Explore AI Receptionist</Link>
             </article>
+            <article className="card product">
+              <span className="badge" style={{ alignSelf: "flex-start" }}>Website + bookings</span>
+              <h3>{WEBSITE.name}</h3>
+              <div className="price">{WEBSITE.price}<small> one-time setup</small></div>
+              <p className="muted">{WEBSITE.tagline}</p>
+              <ul>
+                <li>Professional, mobile-friendly website</li>
+                <li>Online booking system built in</li>
+                <li>Basic SEO &amp; AEO setup</li>
+                <li>Enquiry forms into your CRM</li>
+                <li>Add AI phone answering &amp; chatbot</li>
+                <li>Add reminders &amp; follow-ups</li>
+              </ul>
+              <p className="tiny muted">Monthly fees depend on the services and automation you choose.</p>
+              <Link className="btn btn-ghost" href="/website-booking-system">Explore Websites</Link>
+            </article>
           </div>
-          <p className="center tiny muted">Social Media and AI Receptionist plans are quoted to your platforms, content volume and integrations; any setup fee is agreed before you start.</p>
+          <p className="center tiny muted">Social Media and AI Receptionist plans are quoted to your platforms, content volume and integrations; any setup fee is agreed before you start. Website &amp; Smart Booking System: one-time setup from A$499; ongoing monthly fees depend on the services, integrations and automation features you choose.</p>
         </div>
       </section>
 

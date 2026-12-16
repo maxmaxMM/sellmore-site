@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link href="/local-seo">Local SEO Automation</Link></li>
               <li><Link href="/social-media-automation">Social Media Automation</Link></li>
               <li><Link href="/ai-receptionist-brisbane">AI Receptionist</Link></li>
+              <li><Link href="/website-booking-system">Website &amp; Smart Booking</Link></li>
               <li><Link href="/free-seo-audit">Free Local SEO Audit</Link></li>
             </ul>
           </div>

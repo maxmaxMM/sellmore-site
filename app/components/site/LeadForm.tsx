@@ -10,6 +10,7 @@ const INTERESTS = [
   { v: "local-seo", l: "Local SEO Automation (A$299/month)" },
   { v: "social-media", l: "Social Media Automation (A$300–600/month)" },
   { v: "ai-receptionist", l: "AI Receptionist & Automation (from A$200/month)" },
+  { v: "website", l: "Website & Smart Booking System (from A$499 setup)" },
   { v: "not-sure", l: "Not sure yet, I'd like advice" },
 ];
 

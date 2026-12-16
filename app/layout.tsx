@@ -14,7 +14,7 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", 
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const description =
-  "Sell More Studio is a Brisbane Local SEO and AI business automation agency for Australian businesses. Local SEO from A$299/month, social media automation from A$300/month and an AI receptionist from A$200/month. Get a free Local SEO audit.";
+  "Sell More Studio is a Brisbane Local SEO and AI business automation agency for Australian businesses. Local SEO from A$299/month, social media automation from A$300/month, an AI receptionist from A$200/month and websites with online booking from A$499. Free Local SEO audit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,14 +51,14 @@ const org = {
       name: "Sell More Studio",
       alternateName: "Sell More Studio Brisbane",
       slogan: TAGLINE,
-      description: `${POSITIONING}. Local SEO and Google Maps SEO, social media automation, and AI receptionist and booking automation for local businesses in Brisbane, Queensland and across Australia.`,
+      description: `${POSITIONING}. Local SEO and Google Maps SEO, social media automation, AI receptionist and booking automation, and websites with smart booking systems for local businesses in Brisbane, Queensland and across Australia.`,
       url: SITE_URL,
       logo: `${SITE_URL}/media/logo-light-bg.png`,
       image: `${SITE_URL}/media/local-seo-16x9.jpg`,
       email: EMAIL,
       sameAs: SOCIAL_PROFILES.map((p) => p.url),
       telephone: "+61421435858",
-      priceRange: "A$200–A$600 per month",
+      priceRange: "A$200–A$600 per month; websites from A$499 one-time",
       currenciesAccepted: "AUD",
       address: { "@type": "PostalAddress", addressLocality: "Brisbane", addressRegion: "QLD", addressCountry: "AU" },
       areaServed: [
@@ -66,7 +66,7 @@ const org = {
         { "@type": "State", name: "Queensland" },
         { "@type": "Country", name: "Australia" },
       ],
-      knowsAbout: ["Local SEO", "Google Maps SEO", "Google Business Profile optimisation", "Geo-grid rank tracking", "Social media automation", "AI receptionist", "Missed call text back", "Online booking systems", "CRM automation", "GoHighLevel"],
+      knowsAbout: ["Local SEO", "Google Maps SEO", "Google Business Profile optimisation", "Geo-grid rank tracking", "Social media automation", "AI receptionist", "Missed call text back", "Online booking systems", "Website design", "CRM automation", "GoHighLevel"],
       contactPoint: [{ "@type": "ContactPoint", contactType: "sales", telephone: "+61421435858", email: EMAIL, areaServed: "AU", availableLanguage: ["English", "Mandarin Chinese"] }],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -75,6 +75,7 @@ const org = {
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Local SEO Automation", url: `${SITE_URL}/local-seo` }, priceSpecification: { "@type": "UnitPriceSpecification", price: "299", priceCurrency: "AUD", unitText: "MONTH" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Media Automation", url: `${SITE_URL}/social-media-automation` }, priceSpecification: { "@type": "UnitPriceSpecification", minPrice: "300", maxPrice: "600", priceCurrency: "AUD", unitText: "MONTH" } },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Receptionist & Business Automation", url: `${SITE_URL}/ai-receptionist-brisbane` }, priceSpecification: { "@type": "UnitPriceSpecification", minPrice: "200", priceCurrency: "AUD", unitText: "MONTH" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website & Smart Booking System", url: `${SITE_URL}/website-booking-system` }, price: "499", priceCurrency: "AUD", description: "One-time setup from A$499. Ongoing monthly fees depend on the services, integrations and automation features you choose." },
           { "@type": "Offer", itemOffered: { "@type": "Service", name: "Free Local SEO Audit", url: `${SITE_URL}/free-seo-audit` }, price: "0", priceCurrency: "AUD" },
         ],
       },

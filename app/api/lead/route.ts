@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ghlConfig, writeLead, type LeadInput } from "../../lib/ghl";
+import { INTEREST_LABEL, ghlConfig, writeLead, type LeadInput } from "../../lib/ghl";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
       business_type: "Other",
       phone,
       email,
-      service: kind === "audit" ? `Free Local SEO Audit${lead.keyword ? ` (${lead.keyword})` : ""}` : lead.interest,
+      service: kind === "audit" ? `Free Local SEO Audit${lead.keyword ? ` (${lead.keyword})` : ""}` : INTEREST_LABEL[lead.interest] || lead.interest,
       hp: "",
       contact_name: name,
       suburb,
